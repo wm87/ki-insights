@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { VIEWS } from "../src/app/appState";
 import { expect, openView, test } from "./fixtures";
 
@@ -6,9 +7,25 @@ const WIDTHS = [320, 375, 600, 641, 767, 768, 1004, 1023, 1024, 1440];
 /** WCAG 2.5.8. */
 const MIN_TARGET_SIZE = 24;
 
+/**
+ * Leaves the 3D scenes empty. Everything around them, such as labels and controls, stays as it is.
+ * Without a graphics card a picture takes seconds, and here every width would need new ones.
+ */
+async function skipDrawing(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const context = WebGL2RenderingContext.prototype;
+    const draw = () => undefined;
+    context.drawArrays = draw;
+    context.drawArraysInstanced = draw;
+    context.drawElements = draw;
+    context.drawElementsInstanced = draw;
+  });
+}
+
 for (const view of VIEWS) {
   test(`${view} fits every width and is easy to tap`, async ({ page }, { project }) => {
     test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
+    await skipDrawing(page);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openView(page, view, "&year=1957&company=xai");
 
