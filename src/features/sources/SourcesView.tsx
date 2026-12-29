@@ -49,16 +49,12 @@ const toLightYears = (metres: number) => formatNumber(metres / LIGHT_YEAR);
 /** Everything in the pictures that no source backs, in the order in which it appears. */
 const INVENTED: readonly (readonly [what: string, text: string])[] = [
   [
-    "Milli und der Tisch",
-    "Beide sind ausgedacht. Lineal und Ein-Euro-Münze haben ihre wirkliche Größe, das Bild auf der Münze ist vereinfacht.",
+    "Lineal, Münze und Mensch",
+    "Sie sind gezeichnet, haben im Maßstab aber die richtige Größe. Der Mensch ist 1,70 Meter groß, das Bild auf der Ein-Euro-Münze ist vereinfacht.",
   ],
   [
-    "Dach, Mensch und Stadt",
-    "Diese Stadt gibt es nicht. Häuser, Straßen und der Mensch auf dem Dach sind gezeichnet. Wie weit das Licht in die Stadt hineinreicht, folgt aus den Daten.",
-  ],
-  [
-    "Alle Richtungen im All",
-    "Ein Modell hat eine Entfernung, aber keine Richtung. Auch Planeten und Sterne liegen nicht dort, wo sie am Himmel stehen. Wir haben alle Richtungen gewählt.",
+    "Alle Richtungen",
+    "Ein Modell hat eine Entfernung, aber keine Richtung. Auch der Eiffelturm, der Mond, Planeten und Sterne haben die richtige Entfernung, stehen aber in Wirklichkeit woanders. Wir haben alle Richtungen gewählt.",
   ],
   [
     "Größe der Lichter",
@@ -69,17 +65,10 @@ const INVENTED: readonly (readonly [what: string, text: string])[] = [
     "Nur die Sterne mit Namen stehen in einem Katalog. Die schwachen Punkte dahinter hat der Zufall gesetzt.",
   ],
   [
-    "Lichtfiguren",
-    "Ziffer, Schachkönig, Go-Brett und gefaltete Kette sind Illustrationen. Die Kette ist kein echtes Protein, das Brett zeigt keine echte Partie.",
-  ],
-  [
     "Das Gesicht aus Lichtern",
-    `Es steckt nicht in den Daten. Wir haben die Richtungen so gewählt, dass die Lichter von einem einzigen Punkt aus einen Kopf zeigen. Damit alle in ein Bild passen, sind die Abstände dort gestaucht. Die ${formatNumber(WITHOUT_ESTIMATE)} Modelle ohne Schätzung haben keinen Abstand und füllen die Lücken.`,
+    `Es steckt nicht in den Daten. Wir haben jedem Modell einen Platz im Kopf gegeben, den ältesten in der Mitte, den neuesten am Umriss. Entfernungen zeigt dieses Bild nicht mehr. Deshalb sind auch die ${formatNumber(WITHOUT_ESTIMATE)} Modelle ohne Schätzung dabei.`,
   ],
-  [
-    "Sanduhren",
-    "Gläser und Körner sind ausgedacht. Die Zeiten von METR beschreiben den Aufwand menschlicher Fachleute für die Aufgaben.",
-  ],
+  ["Milli", "Der Roboter ist eine ausgedachte Figur und selbst keine KI."],
   [
     "Die Fahrt im Datennetz",
     "Häuser, Bäume und Schilder sind gezeichnet, und der gezeigte Weg ist nur einer von mehreren möglichen. Kilometer und Reisezeit des Lichts sind berechnet.",

@@ -52,23 +52,18 @@ describe("the sources", () => {
     expect(PERCEPTRON_YEARS).toContain(String(event?.year));
   });
 
-  it("list everything that is invented", () => {
+  it("list everything that is invented, and nothing that the app does not show", () => {
     render(<SourcesView />);
-    const terms = within(getPanel("Was erfunden ist")).getAllByRole("term").map(read).join(", ");
-    for (const part of [
+    const terms = within(getPanel("Was erfunden ist")).getAllByRole("term").map(read);
+    expect(terms).toEqual([
+      "Lineal, Münze und Mensch",
+      "Alle Richtungen",
+      "Größe der Lichter",
+      "Sterne im Hintergrund",
+      "Das Gesicht aus Lichtern",
       "Milli",
-      "Tisch",
-      "Dach",
-      "Stadt",
-      "Richtungen",
-      "Hintergrund",
-      "Lichtfiguren",
-      "Gesicht",
-      "Sanduhren",
-      "Fahrt",
-    ]) {
-      expect(terms).toContain(part);
-    }
+      "Die Fahrt im Datennetz",
+    ]);
   });
 
   it("name what the device of the visitor measures, and where the coin comes from", () => {
