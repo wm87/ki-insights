@@ -17,6 +17,8 @@ export default defineConfig({
   fullyParallel: true,
   reporter: isCi ? [["github"], ["html", { open: "never" }]] : "list",
   retries: isCi ? 1 : 0,
+  // The computers of the CI have no graphics card. They draw the scenes slowly, one page at a time.
+  ...(isCi && { workers: 1, timeout: 120_000, expect: { timeout: 20_000 } }),
   use: {
     baseURL: SITE_URL,
     locale: "de-DE",

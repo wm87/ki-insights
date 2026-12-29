@@ -187,21 +187,18 @@ Danach läuft die App unter <http://localhost:5173>.
 ## Architektur
 
 ```mermaid
-flowchart LR
-    subgraph Vorher [Einmal, beim Entwickeln]
-        CSV[Epoch AI<br>METR, Microsoft] -->|prüfen| JSON[(Daten<br>im Projekt)]
-        T[Training<br>der Sprachmodelle] --> W[(Gewichte)]
-    end
-
-    subgraph Browser [Im Browser]
-        URL[Adresse] --> A[React<br>elf Ansichten]
-        A <--> K[Worker<br>lernen und rechnen]
-        A --> G[WebGL 2 und Canvas]
-        K --> G
-    end
+flowchart TB
+    CSV["Epoch AI, METR, Microsoft"] -->|"prüfen und umwandeln"| JSON[("Daten im Projekt")]
+    T["Sprachmodelle trainieren"] -->|"einmal, beim Entwickeln"| W[("Gewichte im Projekt")]
 
     JSON --> A
     W --> K
+
+    subgraph Browser ["Im Browser"]
+        A["React: elf Ansichten, Zustand in der Adresse"] <--> K["Worker: lernen und rechnen"]
+        A --> G["WebGL 2 und Canvas"]
+        K --> G
+    end
 ```
 
 Alles, was sich bewegt, ist selbst gezeichnet. Eine 3D-Bibliothek, ein KI-Framework oder Modelldateien für die Figuren gibt es nicht. Fachlogik liegt getrennt von der Oberfläche und ist ohne Browser testbar.
