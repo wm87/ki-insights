@@ -1,5 +1,5 @@
 import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
-import { Fragment, useCallback, useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { AppState } from "../../app/appState";
 import type { UpdateApp } from "../../app/useAppState";
 import { useMediaQuery } from "../../app/useMediaQuery";
@@ -55,7 +55,9 @@ export default function StoryView({ state, update, heading }: StoryViewProps) {
   const sliderRef = useRef<HTMLInputElement>(null);
   const positionRef = useRef(0);
   const prefersStillness = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const { canvasRef, drawJourney, handlers, hovered } = useJourney(TIMELINE.getFrame(0));
+  /** Where the address leads. Later on the film has a clock of its own. */
+  const [start] = useState(() => TIMELINE.getSecondsAtStop(state.chapter - 1));
+  const { canvasRef, drawJourney, handlers, hovered } = useJourney(TIMELINE.getFrame(start));
 
   const onFrame = useCallback(
     (frame: StoryFrame, seconds: number) => {
@@ -81,13 +83,16 @@ export default function StoryView({ state, update, heading }: StoryViewProps) {
     [drawJourney],
   );
 
-  const player = useStoryPlayer(TIMELINE, !prefersStillness, onFrame);
+  const player = useStoryPlayer(TIMELINE, !prefersStillness, onFrame, start);
   const { pause, seek } = player;
   const chapter = CHAPTERS[player.stop] ?? firstChapter;
   const PlayIcon = player.isPlaying ? Pause : player.isFinished ? RotateCcw : Play;
 
+  /** Only a chosen chapter goes into the address. The film itself would change it all the time. */
   const goToStop = (stop: number) => {
-    seek(TIMELINE.getSecondsAtStop(stop));
+    const chosen = Math.min(CHAPTERS.length - 1, Math.max(0, stop));
+    seek(TIMELINE.getSecondsAtStop(chosen));
+    update({ chapter: chosen + 1 });
   };
 
   // React listens to the wheel passively, but the zoom has to replace the scrolling.

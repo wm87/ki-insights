@@ -25,6 +25,19 @@ describe("the start", () => {
     );
   });
 
+  it("begins with the chapter of the address and puts a chosen one there", async () => {
+    const user = open("?chapter=10");
+    expect(await screen.findByRole("heading", { level: 2, name: "Und der Mensch?" })).toBeVisible();
+    expect(screen.getByText("Kapitel 10 von 10")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Vorheriges Kapitel" }));
+    expect(screen.getByText("Kapitel 9 von 10")).toBeVisible();
+    expect(window.location.search).toBe("?chapter=9");
+    for (let step = 0; step < 9; step += 1)
+      await user.click(screen.getByRole("button", { name: "Vorheriges Kapitel" }));
+    expect(screen.getByText("Kapitel 1 von 10")).toBeVisible();
+    expect(window.location.search).toBe("");
+  });
+
   it("can be stopped and leads to the history", async () => {
     const user = open();
     await user.click(await screen.findByRole("button", { name: "Anhalten" }));

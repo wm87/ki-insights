@@ -9,6 +9,10 @@ test("the chapter index jumps to a paused scene", async ({ page }) => {
     .click();
   await expect(page.getByRole("heading", { name: "Schachmatt" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Abspielen" })).toBeVisible();
+  // Whoever shares this address shows the same scene.
+  await expect(page).toHaveURL(/[?&]chapter=3$/);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Schachmatt" })).toBeVisible();
 });
 
 test("year shortcuts and the epoch index lead to the selected period", async ({ page }) => {

@@ -15,18 +15,19 @@ interface StoryPlayer {
 }
 
 /**
- * Plays the story. Every frame goes straight to `onFrame`, so that React only renders when a new
+ * Plays the story, beginning at `start` seconds. Every frame goes straight to `onFrame`, so that React only renders when a new
  * chapter begins or the state of the player changes.
  */
 export function useStoryPlayer(
   timeline: StoryTimeline,
   shouldAutoPlay: boolean,
   onFrame: (frame: StoryFrame, seconds: number) => void,
+  start = 0,
 ): StoryPlayer {
   const [isPlaying, setIsPlaying] = useState(shouldAutoPlay);
   const [isFinished, setIsFinished] = useState(false);
-  const [stop, setStop] = useState(0);
-  const secondsRef = useRef(0);
+  const [stop, setStop] = useState(() => timeline.getFrame(start).stop);
+  const secondsRef = useRef(start);
 
   const show = useCallback(
     (seconds: number) => {

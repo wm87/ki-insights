@@ -166,7 +166,7 @@ Von 3 Sekunden im Jahr 2019 bis 17 Stunden im Jahr 2026, wenn jeder zweite Versu
 </table>
 
 - **Zum Anfassen:** Roboter, Globus, Erde und Glaskugel lassen sich drehen, der Film mit dem Mausrad zoomen.
-- **Teilbar:** Ansicht und Auswahl stehen in der Adresse. Links und die Zurück-Taste funktionieren wie erwartet.
+- **Teilbar:** Ansicht und Auswahl stehen in der Adresse. Links und die Zurück-Taste funktionieren wie erwartet. Auch einzelne Kapitel der Zeitreise, zum Beispiel [das Gesicht aus Lichtern](https://wm87.github.io/ki-insights/?chapter=10).
 - **Für alle bedienbar:** Tastatur, Screenreader, hell und dunkel. Wer weniger Bewegung eingestellt hat, sieht ruhige Bilder.
 - **Ohne starke Grafikkarte:** Fehlt WebGL, zeichnet die App flacher. Gerechnet wird genauso.
 - **Privat:** Die App setzt keine Cookies, und ihre Content-Security-Policy verbietet Anfragen an andere Server. Gespeichert werden nur Farbwahl und Breite der Navigation, beides in deinem Browser.
