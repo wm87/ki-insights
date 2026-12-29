@@ -48,6 +48,11 @@ function open(address: string) {
 }
 
 const findExhibit = (title: string) => screen.findByRole("heading", { level: 2, name: title });
+/** The heading appears first and takes the focus a moment later. */
+const expectFocus = (title: string) =>
+  waitFor(() => {
+    expect(screen.getByRole("heading", { level: 2, name: title })).toHaveFocus();
+  });
 const getChange = () => screen.getByTestId("exhibit").getAttribute("data-change");
 
 function preferStillness(): void {
@@ -82,12 +87,12 @@ describe("the three exhibits", () => {
     const user = open("?view=learn");
     await findExhibit("Earth");
     await user.click(screen.getByRole("button", { name: "To the ball" }));
-    expect(await findExhibit("Ball")).toHaveFocus();
+    await expectFocus("Ball");
     expect(window.location.search).toBe("?view=learn&exhibit=net");
     await user.click(screen.getByRole("button", { name: "To the error" }));
-    expect(await findExhibit("Error")).toHaveFocus();
+    await expectFocus("Error");
     window.history.back();
-    expect(await findExhibit("Ball")).toHaveFocus();
+    await expectFocus("Ball");
     expect(window.location.search).toBe("?view=learn&exhibit=net");
   });
 
