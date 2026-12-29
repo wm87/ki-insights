@@ -1,0 +1,76 @@
+/*
+ * The film was composed for the room beside the navigation. Here it gets the whole window: the
+ * picture reaches below the rail, the words grow, and the controls hold back while it opens.
+ */
+@container stage (width >= 48rem) {
+  .sidebar[data-collapsed="true"] + .stage {
+    & .story-canvas {
+      inset-inline-start: calc(-1 * var(--sidebar-size));
+      inline-size: calc(100% + var(--sidebar-size));
+    }
+
+    /* The night behind the text begins at the edge of the window and ends where the text ends. */
+    & .story::before {
+      inset-inline-start: calc(-1 * var(--sidebar-size));
+      background:
+        linear-gradient(
+          90deg,
+          #060a18 calc(var(--sidebar-size) + 14rem),
+          rgb(6 10 24 / 82%) calc(var(--sidebar-size) + 29rem),
+          transparent calc(var(--sidebar-size) + 41rem)
+        ),
+        linear-gradient(0deg, #060a18 9rem, transparent 17rem);
+    }
+  }
+}
+
+/* Two lines of great words need a window of this height. Below it the titles keep their size. */
+@media (height >= 50rem) {
+  @container stage (width >= 60rem) {
+    .story-text {
+      --title-size: clamp(3.25rem, min(5.6cqi, 9dvh), 6rem);
+
+      /* The longest text below two lines of title, so that the date never moves. */
+      min-block-size: calc(16rem + 2.1 * var(--title-size));
+      /* A wide title reaches beyond the column, the lines of the text keep their length. */
+      grid-template-columns: minmax(0, 1fr);
+
+      & h2 {
+        inline-size: max-content;
+        /* The shorter titles fit into one line, none needs more than two. */
+        max-inline-size: 6.5em;
+        font-size: var(--title-size);
+        line-height: 1.02;
+      }
+    }
+  }
+}
+
+/* On a small laptop the page would scroll by a few pixels, and the wheel could not zoom any more. */
+@media (height < 42rem) {
+  @container stage (width >= 48rem) {
+    .story-text {
+      gap: var(--space-2);
+      min-block-size: 17.5rem;
+
+      & h2 {
+        font-size: 2.5rem;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.story-status, .story-scrubber, .story-controls > *) {
+    transition: opacity 0.2s;
+  }
+
+  [data-opening="fading"] :is(.story-status, .story-scrubber, .story-controls > *) {
+    transition-duration: 1.1s;
+  }
+
+  [data-opening="quiet"] :is(.story-status, .story-scrubber, .story-controls > :not(.story-play)) {
+    pointer-events: none;
+    opacity: 0;
+  }
+}

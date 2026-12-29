@@ -1,0 +1,1868 @@
+{
+  "measuredAt": "2026-12-27",
+  "training": {
+    "window": {
+      "words": 12009600,
+      "seconds": 87
+    },
+    "memory": {
+      "words": 12009600,
+      "seconds": 654
+    },
+    "transformer": {
+      "words": 12009600,
+      "seconds": 1179
+    },
+    "noise": {
+      "words": 6004800,
+      "seconds": 466
+    },
+    "thinking": {
+      "words": 8192000,
+      "seconds": 349
+    },
+    "guessing": {
+      "tries": 4800,
+      "seconds": 15,
+      "rounds": [
+        {
+          "right": 0.7375,
+          "wrong": 0.225,
+          "unsure": 0.0375,
+          "reward": 0.7375
+        },
+        {
+          "right": 0.7,
+          "wrong": 0.275,
+          "unsure": 0.025,
+          "reward": 0.7
+        },
+        {
+          "right": 0.7125,
+          "wrong": 0.275,
+          "unsure": 0.0125,
+          "reward": 0.7125
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.2,
+          "unsure": 0,
+          "reward": 0.8
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.225,
+          "unsure": 0,
+          "reward": 0.775
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.2375,
+          "unsure": 0,
+          "reward": 0.7625
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.2625,
+          "unsure": 0,
+          "reward": 0.7375
+        },
+        {
+          "right": 0.875,
+          "wrong": 0.125,
+          "unsure": 0,
+          "reward": 0.875
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.2625,
+          "unsure": 0,
+          "reward": 0.7375
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.725,
+          "wrong": 0.275,
+          "unsure": 0,
+          "reward": 0.725
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.2125,
+          "unsure": 0,
+          "reward": 0.7875
+        },
+        {
+          "right": 0.8875,
+          "wrong": 0.1125,
+          "unsure": 0,
+          "reward": 0.8875
+        },
+        {
+          "right": 0.675,
+          "wrong": 0.325,
+          "unsure": 0,
+          "reward": 0.675
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.2125,
+          "unsure": 0,
+          "reward": 0.7875
+        },
+        {
+          "right": 0.725,
+          "wrong": 0.275,
+          "unsure": 0,
+          "reward": 0.725
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.2125,
+          "unsure": 0,
+          "reward": 0.7875
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.25,
+          "unsure": 0,
+          "reward": 0.75
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.25,
+          "unsure": 0,
+          "reward": 0.75
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.2,
+          "unsure": 0,
+          "reward": 0.8
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.2,
+          "unsure": 0,
+          "reward": 0.8
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.2,
+          "unsure": 0,
+          "reward": 0.8
+        },
+        {
+          "right": 0.875,
+          "wrong": 0.125,
+          "unsure": 0,
+          "reward": 0.875
+        },
+        {
+          "right": 0.85,
+          "wrong": 0.15,
+          "unsure": 0,
+          "reward": 0.85
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.2375,
+          "unsure": 0,
+          "reward": 0.7625
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.8875,
+          "wrong": 0.1125,
+          "unsure": 0,
+          "reward": 0.8875
+        },
+        {
+          "right": 0.6875,
+          "wrong": 0.3125,
+          "unsure": 0,
+          "reward": 0.6875
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.2,
+          "unsure": 0,
+          "reward": 0.8
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.8875,
+          "wrong": 0.1125,
+          "unsure": 0,
+          "reward": 0.8875
+        },
+        {
+          "right": 0.825,
+          "wrong": 0.1625,
+          "unsure": 0.0125,
+          "reward": 0.825
+        },
+        {
+          "right": 0.875,
+          "wrong": 0.125,
+          "unsure": 0,
+          "reward": 0.875
+        },
+        {
+          "right": 0.8375,
+          "wrong": 0.1625,
+          "unsure": 0,
+          "reward": 0.8375
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.825,
+          "wrong": 0.175,
+          "unsure": 0,
+          "reward": 0.825
+        },
+        {
+          "right": 0.8875,
+          "wrong": 0.1125,
+          "unsure": 0,
+          "reward": 0.8875
+        },
+        {
+          "right": 0.875,
+          "wrong": 0.125,
+          "unsure": 0,
+          "reward": 0.875
+        },
+        {
+          "right": 0.9,
+          "wrong": 0.1,
+          "unsure": 0,
+          "reward": 0.9
+        },
+        {
+          "right": 0.8875,
+          "wrong": 0.1125,
+          "unsure": 0,
+          "reward": 0.8875
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.225,
+          "unsure": 0,
+          "reward": 0.775
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.2125,
+          "unsure": 0,
+          "reward": 0.7875
+        },
+        {
+          "right": 0.8625,
+          "wrong": 0.1375,
+          "unsure": 0,
+          "reward": 0.8625
+        },
+        {
+          "right": 0.85,
+          "wrong": 0.15,
+          "unsure": 0,
+          "reward": 0.85
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.225,
+          "unsure": 0,
+          "reward": 0.775
+        },
+        {
+          "right": 0.8625,
+          "wrong": 0.1375,
+          "unsure": 0,
+          "reward": 0.8625
+        },
+        {
+          "right": 0.9,
+          "wrong": 0.1,
+          "unsure": 0,
+          "reward": 0.9
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.2,
+          "unsure": 0,
+          "reward": 0.8
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.225,
+          "unsure": 0,
+          "reward": 0.775
+        },
+        {
+          "right": 0.825,
+          "wrong": 0.175,
+          "unsure": 0,
+          "reward": 0.825
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.25,
+          "unsure": 0,
+          "reward": 0.75
+        },
+        {
+          "right": 0.9125,
+          "wrong": 0.0875,
+          "unsure": 0,
+          "reward": 0.9125
+        },
+        {
+          "right": 0.9,
+          "wrong": 0.1,
+          "unsure": 0,
+          "reward": 0.9
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.1875,
+          "unsure": 0,
+          "reward": 0.8125
+        }
+      ]
+    },
+    "strict": {
+      "tries": 4800,
+      "seconds": 15,
+      "rounds": [
+        {
+          "right": 0.7375,
+          "wrong": 0.225,
+          "unsure": 0.0375,
+          "reward": 0.5125
+        },
+        {
+          "right": 0.7125,
+          "wrong": 0.25,
+          "unsure": 0.0375,
+          "reward": 0.4625
+        },
+        {
+          "right": 0.725,
+          "wrong": 0.2375,
+          "unsure": 0.0375,
+          "reward": 0.4875
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.2125,
+          "unsure": 0.025,
+          "reward": 0.55
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.2,
+          "unsure": 0.0375,
+          "reward": 0.5625
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.2375,
+          "unsure": 0.0125,
+          "reward": 0.5125
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.1875,
+          "unsure": 0.05,
+          "reward": 0.575
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.1375,
+          "unsure": 0.0875,
+          "reward": 0.6375
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.1875,
+          "unsure": 0.075,
+          "reward": 0.55
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.1625,
+          "unsure": 0.1,
+          "reward": 0.575
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.1375,
+          "unsure": 0.125,
+          "reward": 0.6
+        },
+        {
+          "right": 0.7,
+          "wrong": 0.1375,
+          "unsure": 0.1625,
+          "reward": 0.5625
+        },
+        {
+          "right": 0.8375,
+          "wrong": 0.0375,
+          "unsure": 0.125,
+          "reward": 0.8
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.1,
+          "unsure": 0.15,
+          "reward": 0.65
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.1375,
+          "unsure": 0.1,
+          "reward": 0.625
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.15,
+          "unsure": 0.0625,
+          "reward": 0.6375
+        },
+        {
+          "right": 0.6625,
+          "wrong": 0.0875,
+          "unsure": 0.25,
+          "reward": 0.575
+        },
+        {
+          "right": 0.6625,
+          "wrong": 0.1375,
+          "unsure": 0.2,
+          "reward": 0.525
+        },
+        {
+          "right": 0.8375,
+          "wrong": 0.05,
+          "unsure": 0.1125,
+          "reward": 0.7875
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.0625,
+          "unsure": 0.175,
+          "reward": 0.7
+        },
+        {
+          "right": 0.6875,
+          "wrong": 0.125,
+          "unsure": 0.1875,
+          "reward": 0.5625
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.025,
+          "unsure": 0.2,
+          "reward": 0.75
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.05,
+          "unsure": 0.1875,
+          "reward": 0.7125
+        },
+        {
+          "right": 0.8625,
+          "wrong": 0.05,
+          "unsure": 0.0875,
+          "reward": 0.8125
+        },
+        {
+          "right": 0.725,
+          "wrong": 0.1,
+          "unsure": 0.175,
+          "reward": 0.625
+        },
+        {
+          "right": 0.725,
+          "wrong": 0.05,
+          "unsure": 0.225,
+          "reward": 0.675
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.05,
+          "unsure": 0.175,
+          "reward": 0.725
+        },
+        {
+          "right": 0.9,
+          "wrong": 0.05,
+          "unsure": 0.05,
+          "reward": 0.85
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.1,
+          "unsure": 0.1,
+          "reward": 0.7
+        },
+        {
+          "right": 0.7125,
+          "wrong": 0.0875,
+          "unsure": 0.2,
+          "reward": 0.625
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.1,
+          "unsure": 0.1,
+          "reward": 0.7
+        },
+        {
+          "right": 0.7625,
+          "wrong": 0.025,
+          "unsure": 0.2125,
+          "reward": 0.7375
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.0125,
+          "unsure": 0.175,
+          "reward": 0.8
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.1125,
+          "unsure": 0.15,
+          "reward": 0.625
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.0625,
+          "unsure": 0.1875,
+          "reward": 0.6875
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.025,
+          "unsure": 0.175,
+          "reward": 0.775
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.0625,
+          "unsure": 0.15,
+          "reward": 0.725
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.0375,
+          "unsure": 0.1875,
+          "reward": 0.7375
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.0125,
+          "unsure": 0.2375,
+          "reward": 0.7375
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.0375,
+          "unsure": 0.1625,
+          "reward": 0.7625
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.025,
+          "unsure": 0.2375,
+          "reward": 0.7125
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.025,
+          "unsure": 0.175,
+          "reward": 0.775
+        },
+        {
+          "right": 0.8125,
+          "wrong": 0.025,
+          "unsure": 0.1625,
+          "reward": 0.7875
+        },
+        {
+          "right": 0.75,
+          "wrong": 0.0375,
+          "unsure": 0.2125,
+          "reward": 0.7125
+        },
+        {
+          "right": 0.825,
+          "wrong": 0.025,
+          "unsure": 0.15,
+          "reward": 0.8
+        },
+        {
+          "right": 0.725,
+          "wrong": 0.0625,
+          "unsure": 0.2125,
+          "reward": 0.6625
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.0625,
+          "unsure": 0.15,
+          "reward": 0.725
+        },
+        {
+          "right": 0.825,
+          "wrong": 0.05,
+          "unsure": 0.125,
+          "reward": 0.775
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.05,
+          "unsure": 0.175,
+          "reward": 0.725
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.025,
+          "unsure": 0.1875,
+          "reward": 0.7625
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0,
+          "unsure": 0.2125,
+          "reward": 0.7875
+        },
+        {
+          "right": 0.825,
+          "wrong": 0.05,
+          "unsure": 0.125,
+          "reward": 0.775
+        },
+        {
+          "right": 0.8,
+          "wrong": 0.05,
+          "unsure": 0.15,
+          "reward": 0.75
+        },
+        {
+          "right": 0.7875,
+          "wrong": 0.0875,
+          "unsure": 0.125,
+          "reward": 0.7
+        },
+        {
+          "right": 0.8375,
+          "wrong": 0.0875,
+          "unsure": 0.075,
+          "reward": 0.75
+        },
+        {
+          "right": 0.8625,
+          "wrong": 0.1,
+          "unsure": 0.0375,
+          "reward": 0.7625
+        },
+        {
+          "right": 0.8375,
+          "wrong": 0.075,
+          "unsure": 0.0875,
+          "reward": 0.7625
+        },
+        {
+          "right": 0.7375,
+          "wrong": 0.1375,
+          "unsure": 0.125,
+          "reward": 0.6
+        },
+        {
+          "right": 0.775,
+          "wrong": 0.075,
+          "unsure": 0.15,
+          "reward": 0.7
+        },
+        {
+          "right": 0.875,
+          "wrong": 0.025,
+          "unsure": 0.1,
+          "reward": 0.85
+        }
+      ]
+    },
+    "thinkingRewarded": {
+      "tries": 2400,
+      "seconds": 13,
+      "rounds": [
+        {
+          "thinks": 0.45,
+          "right": 0.6667
+        },
+        {
+          "thinks": 0.6167,
+          "right": 0.8
+        },
+        {
+          "thinks": 0.6167,
+          "right": 0.8167
+        },
+        {
+          "thinks": 0.7833,
+          "right": 0.8167
+        },
+        {
+          "thinks": 0.8833,
+          "right": 0.95
+        },
+        {
+          "thinks": 0.9333,
+          "right": 0.95
+        },
+        {
+          "thinks": 0.95,
+          "right": 0.9333
+        },
+        {
+          "thinks": 0.9667,
+          "right": 1
+        },
+        {
+          "thinks": 0.9833,
+          "right": 0.9667
+        },
+        {
+          "thinks": 0.9833,
+          "right": 0.9833
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 0.9833,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 0.9833,
+          "right": 0.9667
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 0.9833
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 0.9833
+        },
+        {
+          "thinks": 1,
+          "right": 0.9833
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 0.95
+        },
+        {
+          "thinks": 1,
+          "right": 0.9333
+        },
+        {
+          "thinks": 1,
+          "right": 0.9333
+        },
+        {
+          "thinks": 1,
+          "right": 0.95
+        },
+        {
+          "thinks": 1,
+          "right": 0.9833
+        },
+        {
+          "thinks": 1,
+          "right": 0.9667
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 0.9833
+        },
+        {
+          "thinks": 1,
+          "right": 1
+        },
+        {
+          "thinks": 1,
+          "right": 0.9667
+        }
+      ]
+    }
+  },
+  "numbers": {
+    "window": 28352,
+    "memory": 122496,
+    "transformer": 148608,
+    "guessing": 148608,
+    "strict": 148608,
+    "thinking": 76416,
+    "thinkingRewarded": 76416,
+    "noise": 148608
+  },
+  "trials": 1000,
+  "shares": {
+    "1948": 0.0065,
+    "2003": 0.0134,
+    "2014": 0.3716,
+    "2017": 0.9997
+  },
+  "means": {
+    "1948": 0.0061,
+    "2003": 0.0138,
+    "2014": 0.4232,
+    "2017": 0.9997
+  },
+  "medians": {
+    "1948": 0.006,
+    "2003": 0.0138,
+    "2014": 0.4267,
+    "2017": 0.9997
+  },
+  "choices": {
+    "1948": 5.32,
+    "2003": 2.63,
+    "2014": 2.14,
+    "2017": 1.82
+  },
+  "allRight": {
+    "1948": 0,
+    "2003": 0.0139,
+    "2014": 0.4438,
+    "2017": 0.9538
+  },
+  "countedMore": {
+    "words": 3000000,
+    "share": 0.006
+  },
+  "load": {
+    "memory": [
+      0.9985,
+      0.3326,
+      0.1359,
+      0.0869,
+      0.0487
+    ],
+    "transformer": [
+      0.9996,
+      0.9997,
+      0.9996,
+      0.9996,
+      0.9996
+    ]
+  },
+  "distance": {
+    "memory": [
+      0.9986,
+      0.9987,
+      0.999,
+      0.9991,
+      0.9992,
+      0.9991,
+      0.9992
+    ],
+    "transformer": [
+      0.9996,
+      0.9996,
+      0.9996,
+      0.9996,
+      0.9997,
+      0.9996,
+      0.9996
+    ]
+  },
+  "notes": {
+    "memory": [
+      0.9991,
+      0.2997,
+      0.0432,
+      0.0381
+    ],
+    "transformer": [
+      0.9995,
+      0.9997,
+      0.9996,
+      0.9996
+    ]
+  },
+  "layers": {
+    "afterIm": [
+      [
+        {
+          "word": "Nacht",
+          "share": 0.2331
+        },
+        {
+          "word": "der",
+          "share": 0.1369
+        },
+        {
+          "word": "Frieda",
+          "share": 0.1035
+        },
+        {
+          "word": "Wo",
+          "share": 0.0554
+        }
+      ],
+      [
+        {
+          "word": "blauen",
+          "share": 0.9968
+        },
+        {
+          "word": "grünen",
+          "share": 0.0008
+        },
+        {
+          "word": "roten",
+          "share": 0.0003
+        },
+        {
+          "word": "Truhe",
+          "share": 0.0003
+        }
+      ],
+      [
+        {
+          "word": "blauen",
+          "share": 0.9999
+        },
+        {
+          "word": "¶",
+          "share": 0
+        },
+        {
+          "word": "▢",
+          "share": 0
+        },
+        {
+          "word": "Es",
+          "share": 0
+        }
+      ]
+    ],
+    "afterColour": [
+      [
+        {
+          "word": "blaue",
+          "share": 0.1647
+        },
+        {
+          "word": "Eimer",
+          "share": 0.1509
+        },
+        {
+          "word": "Buch",
+          "share": 0.0779
+        },
+        {
+          "word": "Koffer",
+          "share": 0.0775
+        }
+      ],
+      [
+        {
+          "word": "Fass",
+          "share": 0.9507
+        },
+        {
+          "word": "Kiste",
+          "share": 0.0235
+        },
+        {
+          "word": "Eimer",
+          "share": 0.0051
+        },
+        {
+          "word": "ist",
+          "share": 0.0044
+        }
+      ],
+      [
+        {
+          "word": "Fass",
+          "share": 0.9998
+        },
+        {
+          "word": "Boot",
+          "share": 0.0001
+        },
+        {
+          "word": "Haus",
+          "share": 0.0001
+        },
+        {
+          "word": "¶",
+          "share": 0
+        }
+      ]
+    ]
+  },
+  "exchanges": {
+    "Kiste": 0.9996,
+    "Truhe": 0.9993,
+    "Tasche": 0.9995,
+    "Schublade": 0.9996,
+    "Korb": 0.9996,
+    "Schrank": 0.9994,
+    "Eimer": 0.9997,
+    "Koffer": 0.9997,
+    "Fass": 0.9995,
+    "Boot": 0.9996,
+    "Regal": 0.9997,
+    "Haus": 0.9996
+  },
+  "riddles": {
+    "direct": [
+      0.9995,
+      0.3251,
+      0.3322,
+      0.3308,
+      0.3337,
+      0.3353
+    ],
+    "thought": [
+      0.9997,
+      0.9989,
+      0.999,
+      0.9985,
+      0.9985,
+      0.9975
+    ],
+    "thinksBefore": 0.4226,
+    "thinksAfter": 0.9996
+  },
+  "owners": {
+    "Möwe": {
+      "transformer": {
+        "answer": "Oskar",
+        "share": 0.9549
+      },
+      "guessing": {
+        "answer": "Oskar",
+        "share": 0.9984
+      },
+      "strict": {
+        "answer": "Oskar",
+        "share": 0.9981
+      }
+    },
+    "Seerose": {
+      "transformer": {
+        "answer": "Theo",
+        "share": 0.9479
+      },
+      "guessing": {
+        "answer": "Theo",
+        "share": 0.9985
+      },
+      "strict": {
+        "answer": "Theo",
+        "share": 0.9955
+      }
+    },
+    "Marie": {
+      "transformer": {
+        "answer": "Ida",
+        "share": 0.9704
+      },
+      "guessing": {
+        "answer": "Ida",
+        "share": 0.998
+      },
+      "strict": {
+        "answer": "Ida",
+        "share": 0.9982
+      }
+    },
+    "Forelle": {
+      "transformer": {
+        "answer": "Nele",
+        "share": 0.9689
+      },
+      "guessing": {
+        "answer": "Nele",
+        "share": 0.9591
+      },
+      "strict": {
+        "answer": "Nele",
+        "share": 0.9976
+      }
+    },
+    "Schwalbe": {
+      "transformer": {
+        "answer": "Oskar",
+        "share": 0.9653
+      },
+      "guessing": {
+        "answer": "Oskar",
+        "share": 0.9994
+      },
+      "strict": {
+        "answer": "Oskar",
+        "share": 0.9983
+      }
+    },
+    "Wolke": {
+      "transformer": {
+        "answer": "Emil",
+        "share": 0.973
+      },
+      "guessing": {
+        "answer": "Emil",
+        "share": 0.9918
+      },
+      "strict": {
+        "answer": "Emil",
+        "share": 0.9978
+      }
+    },
+    "Krabbe": {
+      "transformer": {
+        "answer": "Ida",
+        "share": 0.9718
+      },
+      "guessing": {
+        "answer": "Ida",
+        "share": 0.9965
+      },
+      "strict": {
+        "answer": "Ida",
+        "share": 0.9954
+      }
+    },
+    "Nixe": {
+      "transformer": {
+        "answer": "Emil",
+        "share": 0.9654
+      },
+      "guessing": {
+        "answer": "Emil",
+        "share": 0.9927
+      },
+      "strict": {
+        "answer": "Emil",
+        "share": 0.9974
+      }
+    },
+    "Distel": {
+      "transformer": {
+        "answer": "Lotte",
+        "share": 0.9006
+      },
+      "guessing": {
+        "answer": "Lotte",
+        "share": 0.9937
+      },
+      "strict": {
+        "answer": "Lotte",
+        "share": 0.9845
+      }
+    },
+    "Perle": {
+      "transformer": {
+        "answer": "Lotte",
+        "share": 0.9234
+      },
+      "guessing": {
+        "answer": "Lotte",
+        "share": 0.9938
+      },
+      "strict": {
+        "answer": "Lotte",
+        "share": 0.9813
+      }
+    },
+    "Fackel": {
+      "transformer": {
+        "answer": "Ida",
+        "share": 0.9663
+      },
+      "guessing": {
+        "answer": "Ida",
+        "share": 0.9902
+      },
+      "strict": {
+        "answer": "Ida",
+        "share": 0.9976
+      }
+    },
+    "Welle": {
+      "transformer": {
+        "answer": "Frieda",
+        "share": 0.7578
+      },
+      "guessing": {
+        "answer": "Frieda",
+        "share": 0.9805
+      },
+      "strict": {
+        "answer": "Frieda",
+        "share": 0.9869
+      }
+    },
+    "Muschel": {
+      "transformer": {
+        "answer": "Oskar",
+        "share": 0.9316
+      },
+      "guessing": {
+        "answer": "Oskar",
+        "share": 0.999
+      },
+      "strict": {
+        "answer": "Oskar",
+        "share": 0.9963
+      }
+    },
+    "Sirene": {
+      "transformer": {
+        "answer": "Hanna",
+        "share": 0.9522
+      },
+      "guessing": {
+        "answer": "Hanna",
+        "share": 0.9956
+      },
+      "strict": {
+        "answer": "Hanna",
+        "share": 0.996
+      }
+    },
+    "Hoffnung": {
+      "transformer": {
+        "answer": "Oskar",
+        "share": 0.9401
+      },
+      "guessing": {
+        "answer": "Oskar",
+        "share": 0.9989
+      },
+      "strict": {
+        "answer": "Oskar",
+        "share": 0.9972
+      }
+    },
+    "Sonne": {
+      "transformer": {
+        "answer": "Greta",
+        "share": 0.5044
+      },
+      "guessing": {
+        "answer": "Greta",
+        "share": 0.9945
+      },
+      "strict": {
+        "answer": "Greta",
+        "share": 0.9906
+      }
+    },
+    "Aurora": {
+      "transformer": {
+        "answer": "Hanna",
+        "share": 0.9144
+      },
+      "guessing": {
+        "answer": "Hanna",
+        "share": 0.9847
+      },
+      "strict": {
+        "answer": "Hanna",
+        "share": 0.988
+      }
+    },
+    "Libelle": {
+      "transformer": {
+        "answer": "Ida",
+        "share": 0.8893
+      },
+      "guessing": {
+        "answer": "Ida",
+        "share": 0.9857
+      },
+      "strict": {
+        "answer": "Ida",
+        "share": 0.992
+      }
+    },
+    "Elster": {
+      "transformer": {
+        "answer": "Theo",
+        "share": 0.7886
+      },
+      "guessing": {
+        "answer": "Theo",
+        "share": 0.9521
+      },
+      "strict": {
+        "answer": "Weiß ich nicht",
+        "share": 0.9603
+      }
+    },
+    "Quelle": {
+      "transformer": {
+        "answer": "Theo",
+        "share": 0.6052
+      },
+      "guessing": {
+        "answer": "Theo",
+        "share": 0.9551
+      },
+      "strict": {
+        "answer": "Weiß ich nicht",
+        "share": 0.956
+      }
+    },
+    "Flamme": {
+      "transformer": {
+        "answer": "Frieda",
+        "share": 0.3833
+      },
+      "guessing": {
+        "answer": "Paul",
+        "share": 0.9758
+      },
+      "strict": {
+        "answer": "Paul",
+        "share": 0.9678
+      }
+    },
+    "Eule": {
+      "transformer": {
+        "answer": "Nele",
+        "share": 0.9588
+      },
+      "guessing": {
+        "answer": "Nele",
+        "share": 0.9686
+      },
+      "strict": {
+        "answer": "Nele",
+        "share": 0.9967
+      }
+    },
+    "Linde": {
+      "transformer": {
+        "answer": "Theo",
+        "share": 0.7493
+      },
+      "guessing": {
+        "answer": "Theo",
+        "share": 0.9469
+      },
+      "strict": {
+        "answer": "Weiß ich nicht",
+        "share": 0.9691
+      }
+    },
+    "Amsel": {
+      "transformer": {
+        "answer": "Theo",
+        "share": 0.5766
+      },
+      "guessing": {
+        "answer": "Theo",
+        "share": 0.9733
+      },
+      "strict": {
+        "answer": "Weiß ich nicht",
+        "share": 0.9566
+      }
+    }
+  },
+  "pieces": {
+    "word": "Datenautobahn",
+    "pieces": [
+      "Daten",
+      "aut",
+      "ob",
+      "ah",
+      "n"
+    ],
+    "joins": 600,
+    "letters": 40123
+  },
+  "neighbours": {
+    "Am": [
+      "Ein",
+      "Die",
+      "Das",
+      "Der",
+      "Es"
+    ],
+    "Morgen": [
+      "Markt",
+      "Nacht",
+      "sie",
+      "sehen",
+      "trommelt"
+    ],
+    "scheint": [
+      "knarren",
+      "Leute",
+      "schneit",
+      "trommelt",
+      "regnet"
+    ],
+    "die": [
+      "das",
+      "den",
+      "Die",
+      "der",
+      "Haus"
+    ],
+    "Sonne": [
+      "Möwen",
+      "kalt",
+      "bellt",
+      "Forelle",
+      "Marie"
+    ],
+    "Ida": [
+      "Nele",
+      "Emil",
+      "Lotte",
+      "Theo",
+      "Hanna"
+    ],
+    "legt": [
+      "steckt",
+      "packt",
+      "nimmt",
+      "gibt",
+      "durch"
+    ],
+    "Münze": [
+      "Karte",
+      "Flöte",
+      "Lampe",
+      "Uhr",
+      "Brief"
+    ],
+    "in": [
+      "im",
+      "das",
+      "Sie",
+      "den",
+      "Er"
+    ],
+    "das": [
+      "die",
+      "den",
+      "in",
+      "Das",
+      "Eimer"
+    ],
+    "blaue": [
+      "braune",
+      "grüne",
+      "weiße",
+      "gelbe",
+      "rote"
+    ],
+    "Fass": [
+      "Haus",
+      "Boot",
+      "Regal",
+      "Eimer",
+      "Korb"
+    ],
+    "Der": [
+      "Die",
+      "Ein",
+      "Am",
+      "Das",
+      "Es"
+    ],
+    "Wind": [
+      "Leuchtturm",
+      "Regen",
+      "nach",
+      "zu",
+      "Buch"
+    ],
+    "dreht": [
+      "wird",
+      "jemand",
+      "er",
+      "fahren",
+      "trommelt"
+    ],
+    "auf": [
+      "Möwen",
+      "fällt",
+      "zum",
+      "zur",
+      "hört"
+    ],
+    "Nord": [
+      "schreien",
+      "Teer",
+      "kreisen",
+      "Salz",
+      "grau"
+    ],
+    "Paul": [
+      "Anton",
+      "Greta",
+      "Frieda",
+      "Jonas",
+      "Hanna"
+    ],
+    "steckt": [
+      "packt",
+      "legt",
+      "nimmt",
+      "gibt",
+      "geht"
+    ],
+    "Buch": [
+      "Netz",
+      "Messer",
+      "Seil",
+      "Fernglas",
+      "Brief"
+    ],
+    "den": [
+      "das",
+      "die",
+      "Ein",
+      "im",
+      "fragt"
+    ],
+    "braunen": [
+      "grünen",
+      "weißen",
+      "roten",
+      "gelben",
+      "blauen"
+    ],
+    "Eimer": [
+      "Schrank",
+      "Korb",
+      "Koffer",
+      "Boot",
+      "Haus"
+    ],
+    "Die": [
+      "Der",
+      "Ein",
+      "Das",
+      "Am",
+      "dreht"
+    ],
+    "Möwen": [
+      "auf",
+      "nach",
+      "braune",
+      "blaue",
+      "grüne"
+    ],
+    "schreien": [
+      "kreisen",
+      "Teer",
+      "Salz",
+      "ruhig",
+      "bellt"
+    ],
+    "Abend": [
+      "Leuchtturm",
+      "blinkt",
+      "wird",
+      "Speicher",
+      "Hund"
+    ],
+    "sucht": [
+      "braucht",
+      "vermisst",
+      "bellt",
+      "kreisen",
+      "trifft"
+    ],
+    "Sie": [
+      "Er",
+      "Es",
+      "Nele",
+      "Emil",
+      "Greta"
+    ],
+    "liegt": [
+      "zieht",
+      "glitzert",
+      "Steuer",
+      "steht",
+      "durch"
+    ],
+    "rote": [
+      "gelbe",
+      "grüne",
+      "blaue",
+      "weiße",
+      "braune"
+    ],
+    "grüne": [
+      "weiße",
+      "gelbe",
+      "blaue",
+      "rote",
+      "braune"
+    ],
+    "gelbe": [
+      "grüne",
+      "weiße",
+      "rote",
+      "blaue",
+      "braune"
+    ],
+    "weiße": [
+      "grüne",
+      "gelbe",
+      "blaue",
+      "braune",
+      "rote"
+    ],
+    "braune": [
+      "blaue",
+      "weiße",
+      "gelbe",
+      "grüne",
+      "rote"
+    ],
+    "roten": [
+      "weißen",
+      "braunen",
+      "grünen",
+      "blauen",
+      "gelben"
+    ],
+    "blauen": [
+      "grünen",
+      "roten",
+      "weißen",
+      "braunen",
+      "gelben"
+    ],
+    "grünen": [
+      "braunen",
+      "weißen",
+      "gelben",
+      "roten",
+      "blauen"
+    ],
+    "gelben": [
+      "grünen",
+      "braunen",
+      "roten",
+      "weißen",
+      "blauen"
+    ],
+    "weißen": [
+      "roten",
+      "braunen",
+      "grünen",
+      "blauen",
+      "gelben"
+    ],
+    "Kiste": [
+      "Truhe",
+      "Schublade",
+      "Tasche",
+      "Schrank",
+      "Eimer"
+    ],
+    "Truhe": [
+      "Kiste",
+      "Tasche",
+      "Schublade",
+      "Schrank",
+      "Eimer"
+    ],
+    "Tasche": [
+      "Schublade",
+      "Kiste",
+      "Truhe",
+      "Schrank",
+      "Koffer"
+    ],
+    "Schublade": [
+      "Tasche",
+      "Kiste",
+      "Truhe",
+      "Schrank",
+      "Koffer"
+    ],
+    "Korb": [
+      "Eimer",
+      "Schrank",
+      "Koffer",
+      "Boot",
+      "Fass"
+    ],
+    "Schrank": [
+      "Eimer",
+      "Koffer",
+      "Korb",
+      "Boot",
+      "Haus"
+    ],
+    "Koffer": [
+      "Schrank",
+      "Eimer",
+      "Korb",
+      "Boot",
+      "Haus"
+    ],
+    "Boot": [
+      "Haus",
+      "Fass",
+      "Regal",
+      "Eimer",
+      "Schrank"
+    ],
+    "Regal": [
+      "Fass",
+      "Boot",
+      "Haus",
+      "Korb",
+      "Koffer"
+    ],
+    "Haus": [
+      "Boot",
+      "Fass",
+      "Regal",
+      "Schrank",
+      "Eimer"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+:root {
+  --radius-lg: 1rem;
+  --radius-md: 0.7rem;
+  --color-background: light-dark(#eff4fa, #080f1c);
+  --color-surface: light-dark(#fff, #101c2e);
+  --color-border: light-dark(#dce5ef, #26364b);
+  --color-accent: light-dark(#006389, #82def4);
+  --shadow-panel: 0 2px 3px #102f5505, 0 8px 26px #102f5508;
+}
+.app-shell:has(.page) {
+  background: radial-gradient(
+    ellipse 75% 32rem at 70% 0,
+    light-dark(#ddedf8, #122b42),
+    transparent
+  );
+}
+.page-header h1 {
+  font-size: clamp(1.45rem, 3.1cqi, 2.4rem);
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+.page-header {
+  padding-block: 0.35rem 0.65rem;
+}
+.page-header .icon-button {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+.panel-header h2 {
+  letter-spacing: -0.025em;
+}
+.hits button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  color: var(--color-text-secondary);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.hits button:is(:hover, :focus-visible) {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-strong);
+}
+.finder {
+  margin: auto;
+  padding: 0;
+  width: min(36rem, 94vw);
+  max-width: 94vw;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.15rem;
+  box-shadow: var(--shadow-overlay);
+}
+.finder::backdrop {
+  background: #030d21aa;
+  backdrop-filter: blur(5px);
+}
+body:has(.finder[open]) {
+  overflow: hidden;
+}
+.finder form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent);
+}
+.finder input {
+  min-width: 0;
+  flex: 1;
+  background: none;
+  color: var(--color-text);
+  border: 0;
+  font: inherit;
+  padding: 0.45rem 0;
+}
+.finder input:focus-visible {
+  outline: none;
+}
+.finder form:focus-within {
+  border-color: var(--color-accent);
+}
+.finder p {
+  padding: 0.8rem 1.3rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.hits {
+  max-height: min(52dvh, 26rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.5rem 0.5rem;
+}
+.hits button {
+  justify-content: space-between;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.hits svg {
+  flex: none;
+  color: var(--color-accent);
+}
+.hits small {
+  display: block;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-size: var(--text-xs);
+}

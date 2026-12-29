@@ -1,0 +1,146 @@
+/* The ships that learn from reward. Every rule begins with .fleet. */
+
+.fleet-choice {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* It waits while the fleet goes on. The focus of the keyboard stays on it. */
+.fleet-canal-button[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+/* Names on the picture lie exactly over it and stay with it in the window. */
+.fleet-labels {
+  position: sticky;
+  inset-block-start: 0;
+  grid-area: 1 / 1 / -1 / -1;
+  inline-size: calc(100% + var(--sidebar-size));
+  block-size: 100svh;
+  margin-inline-start: calc(-1 * var(--sidebar-size));
+  overflow: clip;
+  pointer-events: none;
+
+  & > * {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: max-content;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.25s;
+    }
+  }
+}
+
+.fleet-name {
+  margin: -1.625rem 0 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.5rem;
+  color: var(--color-text);
+  text-shadow:
+    0 0 0.125rem rgb(5 8 16),
+    0 0 0.5rem rgb(5 8 16),
+    0 0 0.75rem rgb(5 8 16);
+}
+
+.fleet-canal {
+  margin-block-start: -0.75rem;
+}
+
+.fleet-label {
+  margin: calc(-1 * var(--space-6)) 0 0 var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.fleet-table {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  border-collapse: collapse;
+
+  & caption {
+    padding-block-end: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-align: start;
+  }
+
+  & :is(th, td) {
+    padding-block: 0.1875rem;
+    font-weight: 500;
+    text-align: end;
+    border-block-end: 1px solid rgb(102 113 154 / 30%);
+
+    &:first-child {
+      text-align: start;
+    }
+  }
+
+  & thead th {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  & td:last-child {
+    font-weight: 700;
+    color: var(--color-human-text);
+  }
+}
+
+.fleet-picture {
+  inline-size: min(100%, 40rem, max(18rem, 100svh - 14rem));
+
+  .fleet-stills + & {
+    inline-size: min(100%, max(18rem, 100svh - 25rem));
+  }
+}
+
+.exhibit-picture:has(> .fleet-picture) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  inline-size: 100%;
+}
+
+/* While a stage is there or on its way, the picture belongs to it. */
+.learn:has(> .scene-canvas) .fleet-picture {
+  display: none;
+}
+
+.fleet-flat {
+  inline-size: 100%;
+  aspect-ratio: 1;
+
+  & canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.fleet-stills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  text-align: center;
+  list-style: none;
+}
+
+/* Only where a hand cannot turn the picture itself, or nobody wants it to move. */
+.fleet-turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  .learn:has(> .scene-canvas) &:not([data-calm="true"]) {
+    display: none;
+  }
+}

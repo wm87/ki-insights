@@ -1,0 +1,170 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-block-size: 100dvh;
+}
+
+/*
+ * A picture that fills the window. The navigation lies above it, so both share the first row. The
+ * padding keeps text and controls beside the navigation. Whatever is absolute and has no positioned
+ * parent in between reaches from edge to edge.
+ */
+.stage {
+  grid-area: 1 / 1 / auto / -1;
+  isolation: isolate;
+  padding-inline-start: var(--sidebar-size);
+  view-transition-name: stage;
+
+  & h1 {
+    inline-size: fit-content;
+  }
+
+  & .status-card {
+    place-self: center;
+    max-inline-size: 30rem;
+  }
+}
+
+:is(.page-header, .stage) h1 {
+  view-transition-name: page-title;
+}
+
+/*
+ * The networks and the language models: one picture from edge to edge, also below the navigation,
+ * and the words of an exhibit in front of it. The night is there before the picture arrives, in the
+ * same colour as `NIGHT` in `stage/scene.ts`.
+ */
+:is(.learn, .language) {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  padding-inline-start: var(--sidebar-size);
+  margin-inline-start: calc(-1 * var(--sidebar-size));
+  background:
+    radial-gradient(circle 42rem at 66% 50%, rgb(34 62 92 / 34%), transparent), rgb(7 13 21);
+
+  @media (width < 48rem) {
+    padding-block-end: var(--stage-inset, 0px);
+    background:
+      radial-gradient(circle 20rem at 50% 27svh, rgb(34 62 92 / 34%), transparent), rgb(7 13 21);
+  }
+}
+
+/* Stays in the window while a longer text is scrolled over it. */
+.scene-canvas {
+  position: sticky;
+  inset-block-start: 0;
+  grid-area: 1 / 1 / -1 / -1;
+  inline-size: calc(100% + var(--sidebar-size));
+  block-size: 100svh;
+  margin-inline-start: calc(-1 * var(--sidebar-size));
+  touch-action: pan-y;
+}
+
+:is(.learn-header, .language-header) {
+  position: relative;
+  /* Above the shadow that the words of an exhibit cast on the picture. */
+  z-index: 2;
+  grid-area: 1 / 1;
+  padding: var(--space-5) var(--space-6) 0;
+  pointer-events: none;
+
+  & h1 {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-text-muted);
+  }
+
+  @media (width < 48rem) {
+    /* The end of the line belongs to the button that stops the picture. */
+    padding: var(--space-4) calc(var(--space-3) + 2.75rem) 0 var(--space-4);
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 96rem;
+  padding: var(--space-5) var(--space-6);
+  margin-inline: auto;
+
+  & > main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-4);
+
+    /* Lets the content react to the room it has, whatever the width of the navigation. */
+    container: content / inline-size;
+  }
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  /* A long word must not push the switch off the page. */
+  & h1 {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    @media (width < 26rem) {
+      font-size: min(var(--text-xl), 6.6vw);
+    }
+  }
+}
+
+.page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-block-start: var(--space-4);
+  margin-block-start: var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  border-block-start: 1px solid var(--color-border);
+}
+
+@media (width < 64rem) {
+  .page {
+    padding: var(--space-4);
+  }
+  .app-shell {
+    --sidebar-size: 14.5rem;
+  }
+}
+
+/*
+ * The film opens alone, see `useOpening` in `App.tsx`. What holds back is transparent, so it keeps
+ * its place, its focus and its name for screen readers. Only a pointer goes through it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar,
+  .navigation {
+    transition: opacity 0.2s;
+  }
+
+  [data-opening="fading"] :is(.sidebar, .navigation) {
+    transition-duration: 1.1s;
+  }
+
+  @media (width >= 48rem) {
+    [data-opening="quiet"] .sidebar {
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+
+  @media (width < 48rem) {
+    [data-opening="quiet"] .navigation {
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+}

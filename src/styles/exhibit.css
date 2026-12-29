@@ -1,0 +1,648 @@
+/*
+ * The frame that the exhibits of the networks and of the language models share, see `Exhibit.tsx`.
+ * The words hang beside the picture like a label on the wall: the heading keeps its height, and
+ * whatever comes and goes moves only what is below it. Everything empty lets the pointer through.
+ */
+.exhibit {
+  --words: clamp(17rem, 36cqi, 27rem);
+  --stops-size: 5rem;
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-area: 2 / 1;
+  grid-template:
+    "text view" auto
+    "actions view" auto
+    "strip view" auto
+    "onward view" auto
+    "rest view" minmax(var(--stops-size), 1fr)
+    / var(--words) minmax(0, 1fr);
+  column-gap: var(--space-6);
+  padding: clamp(1rem, 7.5svh, 7rem) var(--space-6) 0;
+  pointer-events: none;
+
+  /*
+   * Lets the picture sink into the night behind the words. Up to the end of a line it is dark enough
+   * for 4.5:1 above the brightest light, and only then does it fade.
+   */
+  &::before {
+    position: absolute;
+    inset: -4rem auto 0 calc(-1 * var(--sidebar-size));
+    z-index: -1;
+    /* The title of the page above is sometimes wider than the words. */
+    inline-size: calc(var(--sidebar-size) + var(--space-6) + max(var(--words), 18.5rem) + 10rem);
+    content: "";
+    background: linear-gradient(
+      90deg,
+      rgb(5 8 16 / 88%) calc(100% - 14rem),
+      rgb(5 8 16 / 82%) calc(100% - 10rem),
+      rgb(5 8 16 / 52%) calc(100% - 6.5rem),
+      rgb(5 8 16 / 16%) calc(100% - 2.5rem),
+      transparent
+    );
+  }
+
+  & > :not(.exhibit-stops) {
+    pointer-events: auto;
+  }
+}
+
+.exhibit-text {
+  display: grid;
+  grid-area: text;
+  gap: var(--space-4);
+  align-content: start;
+
+  & h2 {
+    margin-block-end: var(--space-1);
+    font-size: clamp(1.75rem, 1.1rem + 1.7cqi, 2.625rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+  }
+
+  & p {
+    font-size: var(--text-md);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    text-wrap: pretty;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+
+  & h2 + p {
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-text) 88%, transparent);
+  }
+
+  & .exhibit-note {
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  /* Never taken away, because a screen reader only follows a line that has been there before. */
+  & .exhibit-status {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+
+    &:empty {
+      margin-block-start: calc(-1 * var(--space-4));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: story-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+:is(.exhibit-actions, .exhibit-onward) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+
+  & .button {
+    min-block-size: 2.75rem;
+    padding-block: var(--space-2);
+    text-align: start;
+
+    /* A label on two lines must not squeeze its arrow. */
+    & svg {
+      flex: none;
+    }
+  }
+
+  /* Quiet, so that the words come first and only the way on stands out. */
+  & .button:not(.button-primary) {
+    font-weight: 500;
+    color: var(--color-text);
+    background: rgb(14 20 38 / 72%);
+    border-color: rgb(102 113 154 / 55%);
+
+    &:hover:not(:disabled) {
+      background: var(--color-hover);
+    }
+
+    /* Something that can be switched on, and is. */
+    &[aria-pressed="true"] {
+      background: var(--color-accent-subtle);
+      border-color: var(--color-accent);
+    }
+  }
+}
+
+.exhibit-actions {
+  grid-area: actions;
+  align-items: end;
+
+  /* A choice is as wide as its words, a slider needs the whole way. */
+  & .field:has(input[type="range"]) {
+    flex: 1 1 100%;
+  }
+
+  & select {
+    min-block-size: 2.75rem;
+  }
+
+  /* A thin line and a light, but the whole height of a finger can be touched. */
+  & input[type="range"] {
+    min-block-size: 2.75rem;
+    padding: 0;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    border: 0;
+
+    &::-webkit-slider-runnable-track {
+      block-size: 2.75rem;
+      background: linear-gradient(var(--color-control-border), var(--color-control-border)) center /
+        100% 2px no-repeat;
+    }
+
+    &::-moz-range-track {
+      block-size: 2px;
+      background: var(--color-control-border);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      background: radial-gradient(
+        circle,
+        var(--color-accent) 0.5625rem,
+        rgb(5 8 16 / 90%) 0.625rem 0.75rem,
+        transparent 0.8125rem
+      );
+    }
+
+    &::-moz-range-thumb {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      background: radial-gradient(
+        circle,
+        var(--color-accent) 0.5625rem,
+        rgb(5 8 16 / 90%) 0.625rem 0.75rem,
+        transparent 0.8125rem
+      );
+      border: 0;
+      border-radius: 0;
+    }
+  }
+}
+
+.exhibit-onward {
+  grid-area: onward;
+}
+
+/* Takes the place of the film. Where there is a film, it stands with the words. */
+.exhibit-picture {
+  display: grid;
+  grid-area: view;
+  place-self: center;
+  max-inline-size: 100%;
+  padding-block-end: var(--stops-size);
+
+  :has(> .scene-canvas) > .exhibit & {
+    grid-area: strip;
+    place-self: start stretch;
+    padding-block: var(--space-5) 0;
+  }
+}
+
+/*
+ * The way through all exhibits stays at the lower edge of the window while a longer text is scrolled
+ * behind it.
+ */
+.exhibit-stops {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  grid-row: 1 / -1;
+  grid-column: 1 / -1;
+  align-self: end;
+  /* A short way leaves the picture beside it alone. */
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  &::before {
+    position: absolute;
+    inset: -2.5rem -9rem 0 calc(-1 * (var(--space-6) + var(--sidebar-size)));
+    z-index: -1;
+    content: "";
+    background: linear-gradient(transparent, rgb(5 8 16 / 96%) 2.5rem, rgb(5 8 16) 3.5rem);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 9rem), transparent);
+  }
+
+  & > ol {
+    display: flex;
+    list-style: none;
+  }
+
+  & > ol > li {
+    position: relative;
+    /* A size and no flex basis, because the row takes its own size from this. */
+    flex: 0 1 auto;
+    inline-size: 9rem;
+    min-inline-size: min-content;
+    isolation: isolate;
+
+    /* From one stop to the next. What has been passed is lit. */
+    &:not(:last-child)::before {
+      position: absolute;
+      z-index: -1;
+      inset: 1.125rem 0 auto;
+      block-size: 1px;
+      content: "";
+      background: var(--color-control-border);
+    }
+
+    &:has(~ li > [aria-current])::before {
+      background: var(--color-accent);
+    }
+  }
+
+  & > ol > li > button {
+    display: block;
+    /* The line around it, for the keyboard, needs a little air. */
+    padding: 1.75rem var(--space-2) var(--space-4);
+    margin-inline-start: calc(-1 * var(--space-2));
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    text-align: start;
+    background: radial-gradient(
+        circle at 0.8125rem 1.125rem,
+        var(--color-control-border) 0.25rem,
+        rgb(5 8 16) 0.3125rem 0.5rem,
+        transparent 0.5625rem
+      )
+      no-repeat;
+    border: 0;
+    outline-offset: -2px;
+    pointer-events: auto;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--color-text);
+    }
+
+    &[aria-current] {
+      font-weight: 700;
+      background-image: radial-gradient(
+        circle at 0.8125rem 1.125rem,
+        var(--color-text) 0.25rem,
+        rgb(5 8 16) 0.3125rem 0.5rem,
+        transparent 0.5625rem
+      );
+    }
+  }
+}
+
+/* The heading behind a stop, before anybody has to go there. */
+.exhibit-stop-title {
+  position: absolute;
+  inset-block-end: calc(100% - 0.375rem);
+  inset-inline-start: 0;
+  inline-size: max-content;
+  max-inline-size: 16rem;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-text);
+  pointer-events: none;
+  background: rgb(14 20 38 / 94%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  opacity: 0;
+
+  li:nth-last-child(-n + 3):not(:nth-child(-n + 3)) > & {
+    inset-inline: auto 0;
+  }
+
+  button:is(:hover, :focus-visible) + & {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.15s;
+  }
+}
+
+.exhibit-stop-list {
+  display: grid;
+  list-style: none;
+
+  & button {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: baseline;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: var(--space-3) var(--space-2);
+    font-size: var(--text-sm);
+    text-align: start;
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--color-border);
+
+    & span {
+      color: var(--color-text-secondary);
+    }
+
+    &[aria-current] {
+      background: var(--color-accent-subtle);
+
+      & strong {
+        color: var(--color-accent-strong);
+      }
+    }
+  }
+}
+
+/* A sheet to read: light or dark as the visitor has chosen, whatever the stage behind it does. */
+.details-dialog {
+  max-inline-size: min(42rem, 100vw - 2 * var(--space-5));
+  max-block-size: min(46rem, 100dvh - 2 * var(--space-6));
+  padding: 0;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--color-text);
+  pointer-events: auto;
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 55%);
+  color-scheme: light dark;
+
+  :root[data-scheme="light"] & {
+    color-scheme: light;
+  }
+
+  :root[data-scheme="dark"] & {
+    color-scheme: dark;
+  }
+
+  &::backdrop {
+    background: rgb(3 5 11 / 66%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: story-enter 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+}
+
+.details-sheet {
+  & > header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    gap: var(--space-4);
+    align-items: start;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-5) var(--space-3) var(--space-6);
+    background: var(--color-surface);
+
+    & h3 {
+      padding-block-start: 0.375rem;
+      font-size: 1.375rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    & .icon-button {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+  }
+}
+
+.details-text {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-6) var(--space-6);
+  line-height: 1.65;
+  color: var(--color-text);
+
+  & > p {
+    max-inline-size: 36rem;
+    text-wrap: pretty;
+  }
+
+  & h4 {
+    margin-block: var(--space-3) calc(-1 * var(--space-2));
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  & ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: 1.1em;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  & a {
+    overflow-wrap: anywhere;
+  }
+}
+
+.scene-canvas {
+  cursor: grab;
+  user-select: none;
+
+  /* It fills the window, so a line around it would lie outside. */
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -4px;
+  }
+}
+
+/* Says once that there is no film here. It stands where the button for the film would be. */
+.scene-notice {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 1;
+  justify-self: end;
+  padding: var(--space-5) var(--space-6) 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* Stops the picture. In the corner it is at the same place in every exhibit. */
+.scene-still {
+  position: absolute;
+  inset: var(--space-3) var(--space-3) auto auto;
+  z-index: 2;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  color: var(--color-text);
+  background: rgb(14 20 38 / 82%);
+  border: 1px solid var(--color-control-border);
+}
+
+@media (width < 64rem) {
+  /* Eleven stops side by side on a tablet. */
+  .exhibit-stops > ol > li > button {
+    font-size: var(--text-xs);
+  }
+}
+
+@media (width < 48rem) {
+  /* The desktop row can still be mounted during the frame of a resize. */
+  .exhibit-stops:not([data-pager]) {
+    display: none;
+  }
+
+  /* Here the title of the page stands in front of the picture itself. */
+  :is(.learn-header, .language-header)::before {
+    position: absolute;
+    inset: 0 0 -2.5rem;
+    z-index: -1;
+    content: "";
+    background: linear-gradient(rgb(5 8 16 / 84%) calc(100% - 2.5rem), transparent);
+  }
+
+  .scene-notice {
+    justify-self: start;
+    /* Below the title of the page, which may need two lines. */
+    padding: 3.75rem var(--space-4) 0;
+  }
+
+  .exhibit {
+    --stops-size: 3.5rem;
+
+    grid-template:
+      "view" auto
+      "text" auto
+      "actions" auto
+      "strip" auto
+      "onward" auto
+      "rest" minmax(calc(var(--stops-size) + var(--space-5)), 1fr)
+      / minmax(0, 1fr);
+    /* The upper half of the window belongs to the picture. */
+    padding: calc(52svh - 3rem) var(--space-4) 0;
+
+    &::before {
+      inset: calc(52svh - 8rem) 0 calc(-1 * var(--stage-inset, 0px));
+      inline-size: auto;
+      background: linear-gradient(transparent, rgb(5 8 16 / 62%) 4rem, rgb(5 8 16 / 92%) 8rem);
+    }
+
+    /* Without a film the words begin at the top. */
+    :not(:has(> .scene-canvas)) > & {
+      padding-block-start: var(--space-5);
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  .exhibit-text {
+    gap: var(--space-3);
+
+    & h2 + p {
+      font-size: 1.0625rem;
+    }
+
+    & .exhibit-status:empty {
+      margin-block-start: calc(-1 * var(--space-3));
+    }
+  }
+
+  :is(.exhibit-actions, .exhibit-onward) .button {
+    flex: 1 1 auto;
+  }
+
+  .exhibit-picture {
+    place-self: stretch;
+    padding-block-end: var(--space-5);
+  }
+
+  .exhibit-stops[data-pager] {
+    inset-block-end: var(--stage-inset, 0px);
+    display: grid;
+    inline-size: 100%;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    block-size: var(--stops-size);
+
+    &::before {
+      inset: 0 calc(-1 * var(--space-4));
+      background: rgb(5 8 16 / 90%);
+      mask-image: none;
+      border-block-start: 1px solid rgb(255 255 255 / 9%);
+      backdrop-filter: blur(14px);
+    }
+
+    & > button {
+      display: flex;
+      gap: var(--space-1);
+      align-items: center;
+      padding: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-accent-strong);
+      pointer-events: auto;
+      background: transparent;
+      border: 0;
+
+      &:nth-of-type(2) {
+        flex-direction: column;
+        gap: 0;
+        justify-content: center;
+        min-inline-size: 7rem;
+        line-height: 1.35;
+        color: var(--color-text);
+
+        & span {
+          display: inline-flex;
+          gap: 0.125rem;
+          align-items: center;
+          font-size: var(--text-xs);
+          font-weight: 500;
+          color: var(--color-text-muted);
+        }
+      }
+
+      &:nth-of-type(3) {
+        justify-content: end;
+      }
+    }
+  }
+
+  /* From below, where the thumb is. */
+  .details-dialog {
+    inline-size: 100%;
+    max-inline-size: none;
+    max-block-size: 86dvh;
+    margin-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .details-sheet > header {
+    padding: var(--space-4) var(--space-3) var(--space-2) var(--space-4);
+  }
+
+  .details-text {
+    padding: var(--space-2) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
+  }
+}

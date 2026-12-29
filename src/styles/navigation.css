@@ -1,0 +1,271 @@
+/* A single surface for the navigation on both the dark stage and the light pages. */
+.sidebar {
+  color-scheme: dark;
+  --nav-bg: #0c1628;
+  --nav-border: #233149;
+  --nav-ink: #bdcbe0;
+  --nav-accent: #84e2ff;
+  --nav-active: #153449;
+  --nav-hover: #16253c;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--sidebar-size);
+  block-size: 100dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  color: var(--nav-ink);
+  background: var(--nav-bg);
+  border-inline-end: 1px solid var(--nav-border);
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  min-block-size: clamp(3.25rem, 8dvh, 4.75rem);
+  padding-inline: 1.15rem 0.85rem;
+  border-block-end: 1px solid var(--nav-border);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #f1f7ff;
+}
+.brand-mark {
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+}
+.brand-circle {
+  fill: rgb(96 208 240 / 14%);
+  stroke: #60d0f0;
+  stroke-width: 2;
+}
+.brand-star {
+  fill: white;
+}
+.brand-point {
+  fill: #ffb45e;
+}
+.brand-name {
+  font: 800 1.12rem var(--font-heading);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  & > span {
+    color: var(--nav-accent);
+  }
+}
+.sidebar-toggle {
+  color: var(--nav-ink);
+  border-radius: 0.25rem;
+  &:hover:not(:disabled) {
+    background: var(--nav-hover);
+    color: white;
+  }
+}
+.navigation {
+  & ul {
+    display: grid;
+    list-style: none;
+  }
+  & a,
+  & .explore,
+  & .navigation-more button {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    inline-size: 100%;
+    min-block-size: clamp(2.65rem, 5.75dvh, 3.15rem);
+    padding: 0 1.55rem;
+    color: var(--nav-ink);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    &:hover {
+      background: var(--nav-hover);
+      color: white;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--nav-accent);
+      outline-offset: -3px;
+    }
+    &:is([aria-current], [data-current], [aria-expanded="true"]) {
+      color: var(--nav-accent);
+      font-weight: 700;
+      background: var(--nav-active);
+      box-shadow: inset 3px 0 currentColor;
+      & svg {
+        stroke-width: 2.15;
+      }
+      @media (forced-colors: active) {
+        border-inline-start: 3px solid Highlight;
+      }
+    }
+    & svg {
+      flex: none;
+    }
+  }
+  & .explore {
+    min-block-size: clamp(3rem, 7dvh, 4rem);
+    border-block-end: 1px solid var(--nav-border);
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  & kbd {
+    margin-inline-start: auto;
+    color: #aabed5;
+    font: 500 0.72rem var(--font-body);
+    border: 1px solid #354763;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.2rem;
+  }
+}
+.navigation-section {
+  display: block;
+  padding: clamp(0.65rem, 2dvh, 1.4rem) 1.55rem 0.4rem;
+  font-size: 0.67rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #92a7c3;
+  font-weight: 700;
+}
+.navigation-more {
+  display: none;
+}
+
+@media (width >= 48rem) {
+  .sidebar {
+    view-transition-name: navigation;
+  }
+  .app-shell:has(> .sidebar[data-collapsed="true"]) {
+    --sidebar-size: 6rem;
+  }
+  .sidebar[data-collapsed="true"] {
+    & .sidebar-header {
+      padding-inline: 0.25rem;
+      justify-content: space-evenly;
+    }
+    & :is(.brand-name, kbd, li:first-child .navigation-section) {
+      display: none;
+    }
+    & .navigation-section {
+      padding: 0;
+      margin: clamp(0.18rem, 0.8dvh, 0.55rem) 1rem;
+      font-size: 0;
+      border-block-start: 1px solid var(--nav-border);
+    }
+    & .navigation a,
+    & .explore {
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(0.1rem, 0.4dvh, 0.33rem);
+      min-block-size: clamp(2.9rem, 7.15dvh, 4.3rem);
+      padding: 0.125rem 0.2rem;
+      font-size: var(--text-xs);
+      line-height: 1.12;
+      text-align: center;
+    }
+    & .navigation-label {
+      max-inline-size: 100%;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      hyphens: auto;
+      overflow-wrap: anywhere;
+    }
+    @media (height < 46rem) {
+      & .navigation a,
+      & .explore {
+        gap: 0.1rem;
+      }
+      & .navigation svg {
+        height: 18px;
+        width: 18px;
+      }
+    }
+  }
+}
+@media (width < 48rem) {
+  .app-shell {
+    --sidebar-size: 0px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page {
+    padding-block-end: calc(var(--bottom-bar-size) + var(--space-5) + env(safe-area-inset-bottom));
+  }
+  .sidebar {
+    display: contents;
+  }
+  .sidebar-header,
+  .navigation-section,
+  .navigation kbd,
+  .navigation:not([data-open]) .explore {
+    display: none;
+  }
+  .navigation {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 3;
+    padding-block-end: env(safe-area-inset-bottom);
+    background: var(--nav-bg);
+    border-block-start: 1px solid var(--nav-border);
+    view-transition-name: navigation;
+    max-height: 85dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    & ul {
+      grid-template-columns: repeat(30, minmax(0, 1fr));
+    }
+    & li {
+      grid-column: span 6;
+    }
+    & a,
+    & .navigation-more button {
+      flex-direction: column;
+      justify-content: center;
+      min-block-size: var(--bottom-bar-size);
+      padding: 0;
+      gap: 0.2rem;
+      font-size: clamp(0.67rem, 3.1vw, 0.78rem);
+      &:is([aria-current], [data-current], [aria-expanded="true"]) {
+        box-shadow: inset 0 3px currentColor;
+      }
+    }
+    & .navigation-more {
+      display: block;
+    }
+    & [data-extra] {
+      display: none;
+    }
+    & .explore {
+      justify-content: center;
+    }
+    &[data-open] {
+      box-shadow: 0 -1rem 2rem #02081433;
+      & [data-extra] {
+        display: block;
+        order: -1;
+        border-block-end: 1px solid var(--nav-border);
+      }
+      & [data-wide] {
+        grid-column: span 15;
+        order: -2;
+      }
+      & .navigation-more button {
+        box-shadow: none;
+        background: var(--nav-hover);
+      }
+    }
+  }
+}

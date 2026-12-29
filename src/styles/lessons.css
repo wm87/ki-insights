@@ -1,0 +1,387 @@
+/* Chapter controls stay in the header, away from the draggable scene. */
+:is(.story-header, .learn-header, .language-header) {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  justify-content: space-between;
+  & h1 {
+    color: #c6d6e7;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.015em;
+  }
+  & .details-dialog {
+    pointer-events: auto;
+  }
+}
+.learn-header,
+.language-header {
+  padding-block-start: 1rem;
+  padding-inline-end: 4.25rem;
+}
+@media (width >= 48rem) {
+  .language:not([data-era="start"], [data-era="answer"]) .language-header {
+    padding-inline-end: 14.5rem;
+  }
+}
+.chapter-index {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: auto;
+  flex: none;
+  padding: 0.45rem 0.8rem;
+  min-height: 2.4rem;
+  background: #0b1d32d9;
+  color: #d9ecfd;
+  border: 1px solid #425f79;
+  border-radius: 0.42rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  & b {
+    font-variant-numeric: tabular-nums;
+    color: #8ce4ff;
+    font-size: 0.8rem;
+  }
+  &:hover {
+    background: #173853;
+    border-color: #76c2dd;
+  }
+}
+.details-dialog:has(.chapter-directory) {
+  color-scheme: dark;
+  inline-size: min(37rem, 94vw);
+  max-inline-size: 94vw;
+  & .details-sheet > header {
+    background: #0d192b;
+    border-bottom: 1px solid #273951;
+    color: #edf6ff;
+  }
+  & .details-sheet {
+    background: #0d192b;
+    border: 1px solid #2c405b;
+  }
+  & .details-text {
+    padding: 0;
+  }
+  & .chapter-directory {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    & li {
+      margin: 0;
+      padding: 0;
+    }
+    & button {
+      display: grid;
+      grid-template-columns: minmax(5rem, 25%) minmax(0, 1fr) auto;
+      overflow-wrap: anywhere;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.35rem;
+      background: none;
+      color: #edf6ff;
+      border: 0;
+      border-bottom: 1px solid #273951;
+      font-size: 0.98rem;
+      &:hover,
+      &[aria-current] {
+        background: #153851;
+      }
+      &[aria-current] {
+        box-shadow: inset 3px 0 #86e3ff;
+      }
+      &:focus-visible {
+        outline-offset: -3px;
+      }
+    }
+    & span {
+      font-size: 0.83rem;
+      color: #97e2fa;
+      font-weight: 700;
+    }
+    & small {
+      display: block;
+      color: #b9c9de;
+      font-size: 0.88rem;
+      margin-top: 0.4rem;
+      font-weight: 400;
+    }
+    & svg {
+      color: #83bdcf;
+    }
+  }
+}
+.story-header {
+  min-width: 0;
+}
+.story-text .story-date {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  &::before {
+    content: "";
+    width: 2.3rem;
+    height: 2px;
+    background: currentColor;
+  }
+}
+.story-text h2 {
+  color: #f3f8ff;
+  text-wrap: balance;
+}
+.story-text .story-source a {
+  color: #92d5ee;
+}
+.story-play {
+  background: #94e4ff;
+  box-shadow: 0 0 24px #48b5ed32;
+}
+.story-explore {
+  border-radius: 0.45rem;
+}
+.story-figures > div {
+  border-inline-start: 2px solid #48627e;
+  padding-left: 0.85rem;
+}
+.story-figures > div:first-child {
+  border-color: #85daff;
+}
+.story-figures > div:first-child dd {
+  color: #93e5ff;
+}
+@container stage (width<48rem) {
+  .story-figures > div {
+    padding: 0;
+    border: 0;
+  }
+  .story-header {
+    gap: 0.65rem;
+  }
+  .story-header h1 {
+    font-size: 0.78rem;
+  }
+  .story-header .chapter-index {
+    padding: 0.35rem;
+    min-height: 2rem;
+  }
+  .story-header .chapter-index span {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+  }
+}
+@media (height<43rem) {
+  .story {
+    row-gap: 0.65rem;
+  }
+  .story-header .chapter-index {
+    min-height: 2rem;
+    padding-block: 0.28rem;
+  }
+}
+:is(.learn, .language) .exhibit {
+  padding-block-start: clamp(1.7rem, 5.25svh, 4rem);
+  & .exhibit-text h2 {
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  & .exhibit-text h2 + p {
+    color: #d1dff0;
+  }
+  & .exhibit-onward .button,
+  & .exhibit-actions .button {
+    border-radius: 0.4rem;
+  }
+}
+.learn .exhibit-text h2::before {
+  display: block;
+  color: #84dbfa;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font: 700 0.74rem var(--font-body);
+  margin-bottom: 1rem;
+}
+.learn[data-experiment="earth"] h2::before {
+  content: "01   /   Formen aus Daten";
+}
+.learn[data-experiment="net"] h2::before {
+  content: "02   /   Muster erkennen";
+}
+.learn[data-experiment="error"] h2::before {
+  content: "03   /   Fehler korrigieren";
+}
+.trial-guide {
+  border: 1px solid #385878;
+  background: #0a1e35e6;
+  border-radius: 0.4rem;
+  color: #e3effb;
+  & summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: #92e0ff;
+    font-weight: 650;
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & summary svg:last-child {
+    margin-left: auto;
+  }
+  &[open] summary svg:last-child {
+    transform: rotate(180deg);
+  }
+  & div {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.25rem 1rem 1rem;
+  }
+  & div p {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+}
+.learn .earth-given,
+.learn .earth-found {
+  border-left: 2px solid #efa857;
+  padding: 0.3rem 0 0.3rem 0.9rem;
+  &:before {
+    display: none;
+  }
+}
+.learn .earth-found {
+  border-color: #7edcff;
+}
+.learn .ball-story:not(:empty) {
+  border-left: 2px solid #6dbbde;
+  padding-left: 1rem;
+}
+.language-rows {
+  & #language-rows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem;
+    color: #e1edf9;
+  }
+  & #language-rows span {
+    color: #92e4ff;
+  }
+  & ul {
+    gap: 0.45rem;
+  }
+  & button {
+    margin: 0;
+    padding: 0.6rem 0.75rem 0.85rem;
+    min-height: 4rem;
+    background: #0c1b2dd9;
+    border: 1px solid #2b3c55;
+    border-radius: 0.36rem;
+  }
+  & button[aria-pressed="true"] {
+    border-color: #6abddb;
+  }
+  & button small {
+    display: block;
+    font-size: 0.8rem;
+    color: #c5d2e8;
+  }
+  & button b {
+    color: #97e3ff;
+  }
+  & button i {
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    max-width: 100%;
+    border-radius: 0;
+  }
+}
+.language .language-ledger {
+  border: 0;
+  border-left: 2px solid #5293b6;
+  padding: 1rem;
+  background: #0d1b2dbd;
+}
+.language .language-change {
+  border-radius: 0.65rem;
+  background: linear-gradient(120deg, #302317e6, #181a21e6);
+}
+.language .language-chips button {
+  border-radius: 0.35rem;
+}
+@media (width>=48rem) {
+  .exhibit-stops:not([data-pager]) > ol > li > button[aria-current] {
+    color: #98e9ff;
+  }
+  .learn .exhibit-stops:not([data-pager]) > ol > li {
+    inline-size: 11rem;
+  }
+}
+@media (width<66rem) {
+  .language-header .chapter-index span {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+  }
+}
+@media (width<48rem) {
+  .learn-header,
+  .language .language-header {
+    padding: 1rem 3.5rem 0 1rem;
+    gap: 0.6rem;
+  }
+  .learn-header .chapter-index,
+  .language-header .chapter-index {
+    display: none;
+  }
+  .learn .exhibit,
+  .language .exhibit {
+    padding-block-start: calc(52svh - 3rem);
+  }
+  :is(.learn, .language):not(:has(> .scene-canvas)) .exhibit {
+    padding-block-start: 2.5rem;
+  }
+  .language:has(.prediction) .exhibit {
+    padding-block-start: 4.9rem;
+  }
+  .language[data-era="start"]:has(.prediction) .exhibit {
+    padding-block-start: 1.8rem;
+  }
+  .language[data-era="answer"] .exhibit {
+    padding-block-start: 1.5rem;
+  }
+  .learn .exhibit-text h2::before {
+    margin-bottom: 0.65rem;
+  }
+  .language-rows button {
+    padding-inline: 0.4rem;
+    grid-template-columns: 2.55rem minmax(0, 1fr) auto;
+    gap: 0.36rem;
+  }
+  .language-rows button b {
+    font-size: 0.88rem;
+  }
+  .language .language-ledger > div {
+    grid-template-columns: 4.5rem 1fr;
+  }
+  .details-dialog:has(.chapter-directory) .chapter-directory button {
+    font-size: 0.88rem;
+    gap: 0.55rem;
+    padding: 0.85rem;
+    grid-template-columns: 5.2rem minmax(0, 1fr) auto;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+blob-reports/
+playwright-report/
+test-results/
+*.log
+.env*
+.claude/settings.local.json

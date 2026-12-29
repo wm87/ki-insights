@@ -1,0 +1,214 @@
+/* The Earth from distances. Every rule begins with .earth. */
+
+/* What people have given is warm, what the machine has found is cool, as in the picture. */
+:is(.earth-given, .earth-found) {
+  position: relative;
+  padding-inline-start: 1.125rem;
+
+  .exhibit-text & {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+
+  & + .earth-found {
+    margin-block-start: calc(-1 * var(--space-2));
+  }
+
+  &::before {
+    position: absolute;
+    inset-block-start: 0.4em;
+    inset-inline-start: 0;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    content: "";
+    background: #ffb45e;
+    border-radius: 50%;
+  }
+}
+
+.earth-found::before {
+  background: #60d0f0;
+}
+
+.earth-choice {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* Under the picture that they change, beside the way to the other exhibits. */
+@media (width >= 80rem) {
+  .exhibit-actions:has(> .earth-choice) {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+    grid-row: 1 / -1;
+    grid-column: 2;
+    align-self: end;
+    justify-content: center;
+    padding-block-end: var(--space-4);
+    margin: 0;
+  }
+}
+
+/* Names on the picture lie exactly over it and stay with it in the window. */
+.earth-labels {
+  position: sticky;
+  inset-block-start: 0;
+  grid-area: 1 / 1 / -1 / -1;
+  inline-size: calc(100% + var(--sidebar-size));
+  block-size: 100svh;
+  margin-inline-start: calc(-1 * var(--sidebar-size));
+  overflow: clip;
+  pointer-events: none;
+
+  & > * {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: max-content;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.25s;
+    }
+  }
+}
+
+/*
+ * Where the globe may be: beside the words, above the buttons, below the title of the page. The camera
+ * reads this box and goes as far away as it has to, so the globe is whole in every window.
+ */
+.earth-labels > .earth-place {
+  inset: var(--space-5) var(--space-5) 8.5rem
+    calc(var(--sidebar-size) + var(--space-6) + clamp(17rem, 36cqi, 27rem) + var(--space-6));
+  inline-size: auto;
+
+  @media (width < 80rem) {
+    inset-block-end: 5rem;
+    inset-inline: calc(var(--sidebar-size) + var(--space-6) + clamp(17rem, 36cqi, 27rem) + 0.75rem)
+      0.75rem;
+  }
+
+  @media (width < 48rem) {
+    /* From the title to the first words, see `.exhibit`. */
+    inset: 3.5rem var(--space-3) calc(48svh + 1.25rem);
+  }
+}
+
+/* The globe does not reach under the words, so their shadow ends with them. */
+@media (width < 48rem) {
+  .learn:has(> .earth-labels) > .exhibit::before {
+    inset-block-start: calc(52svh - 5rem);
+    background: linear-gradient(transparent, rgb(5 8 16 / 80%) 2.75rem, rgb(5 8 16 / 92%) 5rem);
+  }
+}
+
+@media (width >= 48rem) {
+  .learn:has(> .earth-labels) > .exhibit::before {
+    inline-size: calc(
+      var(--sidebar-size) + var(--space-6) + max(var(--words), 18.5rem) + var(--space-6)
+    );
+    background: linear-gradient(
+      90deg,
+      rgb(5 8 16 / 88%) calc(100% - 5rem),
+      rgb(5 8 16 / 72%) calc(100% - 2rem),
+      transparent
+    );
+  }
+}
+
+/* A ring that invites a hand, in the colour of people. Its middle lies on the city. */
+.earth-berlin {
+  margin: -0.75rem 0 0 -0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.5rem;
+  color: var(--color-human-text);
+  text-shadow:
+    0 0 0.125rem rgb(5 8 16),
+    0 0 0.5rem rgb(5 8 16),
+    0 0 0.75rem rgb(5 8 16);
+
+  &::before {
+    display: inline-block;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin-inline-end: 0.375rem;
+    vertical-align: bottom;
+    content: "";
+    border: 2px solid #ffb45e;
+    border-radius: 50%;
+    box-shadow: 0 0 0.5rem rgb(5 8 16 / 70%);
+  }
+}
+
+.earth-label {
+  margin: calc(-1 * var(--space-6)) 0 0 var(--space-3);
+}
+
+/* Without a stage the night has to be as black as the one that the film draws. */
+.learn:has(.earth-picture):not(:has(> .scene-canvas)) {
+  background: rgb(4 7 13);
+}
+
+.earth-picture {
+  inline-size: min(100%, 40rem, max(18rem, 100svh - 15rem));
+
+  .earth-stills + & {
+    inline-size: min(100%, max(18rem, 100svh - 25rem));
+  }
+
+  /* Two rows of buttons stay in front of its lower end. */
+  @media (width >= 80rem) {
+    margin-block-end: 3.75rem;
+  }
+}
+
+.exhibit-picture:has(> .earth-picture) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  inline-size: 100%;
+}
+
+/* While a stage is there or on its way, the picture belongs to it. */
+.learn:has(> .scene-canvas) .earth-picture {
+  display: none;
+}
+
+.earth-flat {
+  inline-size: 100%;
+  aspect-ratio: 1;
+
+  & canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.earth-stills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  text-align: center;
+  list-style: none;
+
+  @media (width < 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Only where a hand cannot turn the picture itself, or nobody wants it to move. */
+.earth-turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  .learn:has(> .scene-canvas) &:not([data-calm="true"]) {
+    display: none;
+  }
+}

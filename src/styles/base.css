@@ -1,0 +1,143 @@
+:where(html) {
+  box-sizing: border-box;
+  color: var(--color-text);
+  background: var(--color-background);
+  color-scheme: light dark;
+  accent-color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* What somebody has chosen counts more than the device, see `colorScheme.ts`. */
+:root[data-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
+/* On a stage it is always night, whatever the scheme of the device. */
+:root:has(.stage) {
+  color-scheme: dark;
+}
+
+/* Not inherit: newer browsers put a box of their own around what a details element holds. */
+:where(html *, html *::before, html *::after) {
+  box-sizing: border-box;
+}
+
+:where(body, h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset) {
+  margin: 0;
+}
+
+:where(ul, ol, fieldset) {
+  padding: 0;
+  border: 0;
+}
+
+:where(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(h1) {
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+:where(h2) {
+  font-size: var(--text-lg);
+}
+
+:where(h3) {
+  font-size: var(--text-md);
+}
+
+:where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button, select, summary, label:has(input), input[type="range"]):not(:disabled) {
+  cursor: pointer;
+}
+
+:where(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:where(a) {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+  color: var(--color-accent-strong);
+}
+
+:where(a, button, input, select, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Receives focus from scripts after navigation, never from the Tab key. */
+:where([tabindex="-1"]):focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, .map-country, .model-dot) {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      fill 0.15s;
+  }
+}
+
+/*
+ * Views blend into each other, see `blend.ts`. The title moves to its new place and the navigation
+ * becomes wide or slim, while the picture behind them fades. The names are given in `layout.css`.
+ */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+/* Nobody has to wait for the end before the next click counts. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Letters grow evenly instead of being stretched to the width of the other title. */
+::view-transition-old(page-title),
+::view-transition-new(page-title) {
+  inline-size: auto;
+  block-size: 100%;
+}
+
+/* Two titles in one place cannot be read, so the old one leaves before the new one comes. */
+::view-transition-old(page-title) {
+  animation-duration: 0.14s;
+}
+
+::view-transition-new(page-title) {
+  animation-duration: 0.3s;
+  animation-delay: 0.12s;
+}
+
+/* The navigation is uncovered and not squeezed. Its two sets of labels are together only briefly. */
+::view-transition-old(navigation),
+::view-transition-new(navigation) {
+  animation-duration: 0.18s;
+  block-size: 100%;
+  object-fit: none;
+  object-position: 0 0;
+}

@@ -1,0 +1,66 @@
+:root {
+  --font-body: "DM Sans Variable", system-ui, sans-serif;
+  --font-heading: "Manrope Variable", "DM Sans Variable", system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);
+  /*
+   * Great words, and a number that stands alone. They grow with the stage they are on, not with the
+   * window. The smallest value gives way on phones of 320 px, where a long word would not fit.
+   */
+  --text-display: clamp(min(3.25rem, 15cqi), 9cqi, 8rem);
+  --text-number: clamp(min(4.5rem, 21cqi), 13cqi, 12rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /*
+   * Each colour has a value for light and for dark surroundings. Text reaches at least 4.5:1 and
+   * graphics 3:1 on the surfaces of their scheme. Greys and shadows are the same as in COVID Insights.
+   */
+  --color-text: light-dark(#1c2333, #e9ecf8);
+  --color-text-secondary: light-dark(#465065, #b9c1da);
+  --color-text-muted: light-dark(#5a6478, #9aa4c2);
+  --color-surface: light-dark(#ffffff, #12172b);
+  --color-background: light-dark(#f5f7fb, #0b0f1f);
+  --color-hover: light-dark(#f0f2fb, #1b2240);
+  --color-border: light-dark(#e3e7ef, #262e4d);
+  --color-control-border: light-dark(#858fa3, #66719a);
+
+  /* Cool stands for machines. It also marks everything that can be clicked. */
+  --color-accent: light-dark(#00688b, #7fd3ee);
+  --color-accent-strong: light-dark(#004f6b, #b4e8f8);
+  --color-accent-subtle: light-dark(#e3f3f9, #12344a);
+  --color-on-accent: light-dark(#ffffff, #061521);
+  --color-machine: light-dark(#007ea7, #2ba3c7);
+
+  /* Warm stands for people. */
+  --color-human: light-dark(#b45309, #d98324);
+  --color-human-text: light-dark(#93430a, #ffc27d);
+  --color-human-subtle: light-dark(#fff3e4, #33230f);
+
+  --color-danger: light-dark(#b3283b, #ff8b99);
+
+  --color-map-sphere: light-dark(#f3f7fb, #0e1428);
+  --color-map-line: light-dark(#d8e0ea, #232c4c);
+  --color-map-empty: light-dark(#d3d9e3, #3a4261);
+  --color-dot-muted: light-dark(#c9d2db, #35425a);
+
+  --shadow-panel: 0 1px 3px rgb(28 35 51 / 6%);
+  --shadow-overlay: 0 8px 24px light-dark(rgb(28 35 51 / 16%), rgb(0 0 0 / 55%));
+
+  --sidebar-size: 15.5rem;
+  --bottom-bar-size: 4rem;
+}
